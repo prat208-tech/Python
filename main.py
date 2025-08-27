@@ -1,7 +1,7 @@
 
 import os
 from dotenv import load_dotenv
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import StateGraph, END
 from langgraph.graph.message import add_messages
@@ -14,11 +14,12 @@ class State(TypedDict):
     messages: Annotated[list, add_messages]
 
 def create_agent():
-    """Create a LangGraph agent with Gemini"""
-    # Initialize Gemini model
-    llm = ChatGoogleGenerativeAI(
-        model="gemini-1.5-flash",
-        google_api_key=os.getenv("GOOGLE_API_KEY"),
+    """Create a LangGraph agent with OpenRouter"""
+    # Initialize OpenRouter model
+    llm = ChatOpenAI(
+        model="meta-llama/llama-3.1-8b-instruct:free",  # Free model on OpenRouter
+        base_url="https://openrouter.ai/api/v1",
+        api_key=os.getenv("OPENROUTER_API_KEY"),
         temperature=0.7
     )
     
@@ -36,13 +37,13 @@ def create_agent():
 
 def main():
     """Main function to run the agent"""
-    print("🤖 LangGraph Agent with Gemini")
+    print("🤖 LangGraph Agent with OpenRouter")
     print("=" * 40)
     
     # Check if API key is set
-    if not os.getenv("GOOGLE_API_KEY"):
-        print("❌ Error: GOOGLE_API_KEY not found in environment variables")
-        print("Please set your Google API key in the Secrets tab")
+    if not os.getenv("OPENROUTER_API_KEY"):
+        print("❌ Error: OPENROUTER_API_KEY not found in environment variables")
+        print("Please set your OpenRouter API key in the Secrets tab")
         return
     
     # Create the agent
@@ -84,7 +85,7 @@ def main():
         
     except Exception as e:
         print(f"❌ Error creating agent: {e}")
-        print("Make sure your GOOGLE_API_KEY is valid")
+        print("Make sure your OPENROUTER_API_KEY is valid")
 
 if __name__ == "__main__":
     main()

@@ -4,4 +4,10 @@ version = "0.1.0"
 description = ""
 authors = ["Your Name <you@example.com>"]
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "langchain-community>=0.3.28",
+    "langchain-core>=0.3.75",
+    "langchain-google-genai>=2.1.10",
+    "langgraph>=0.6.6",
+    "python-dotenv>=1.1.1",
+]

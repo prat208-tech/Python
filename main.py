@@ -53,7 +53,7 @@ def main():
         print("\n💬 Chat with the AI! Type 'quit' to exit.\n")
         
         # Initialize conversation with system message
-        messages = [SystemMessage(content="You are a helpful AI assistant.")]
+        messages = [SystemMessage(content="You are a helpful AI assistant FOR ORAGNIC FARMING AGENT.")]
         
         while True:
             # Get user input

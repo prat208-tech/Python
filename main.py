@@ -17,7 +17,7 @@ def create_agent():
     """Create a LangGraph agent with Gemini"""
     # Initialize Gemini model
     llm = ChatGoogleGenerativeAI(
-        model="gemini-2.5",
+        model="gemini-pro",
         google_api_key=os.getenv("GOOGLE_API_KEY"),
         temperature=0.7
     )

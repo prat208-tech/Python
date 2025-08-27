@@ -49,18 +49,38 @@ def main():
     try:
         agent = create_agent()
         print("✅ Agent created successfully!")
+        print("\n💬 Chat with the AI! Type 'quit' to exit.\n")
         
-        # Example conversation
-        messages = [
-            SystemMessage(content="You are a helpful AI assistant."),
-            HumanMessage(content="Hello! Can you tell me about LangGraph?")
-        ]
+        # Initialize conversation with system message
+        messages = [SystemMessage(content="You are a helpful AI assistant.")]
         
-        print("\n🔄 Running example conversation...")
-        result = agent.invoke({"messages": messages})
-        
-        print("\n💬 Agent Response:")
-        print(result["messages"][-1].content)
+        while True:
+            # Get user input
+            user_input = input("You: ").strip()
+            
+            # Check if user wants to quit
+            if user_input.lower() in ['quit', 'exit', 'bye']:
+                print("👋 Goodbye!")
+                break
+            
+            if not user_input:
+                continue
+            
+            # Add user message
+            messages.append(HumanMessage(content=user_input))
+            
+            try:
+                # Get agent response
+                result = agent.invoke({"messages": messages})
+                agent_response = result["messages"][-1].content
+                
+                print(f"AI: {agent_response}\n")
+                
+                # Add agent response to conversation history
+                messages.extend(result["messages"])
+                
+            except Exception as e:
+                print(f"❌ Error getting response: {e}\n")
         
     except Exception as e:
         print(f"❌ Error creating agent: {e}")
